@@ -89,11 +89,13 @@ profilsekolahsmk/
 
 ### Login admin bawaan
 
+Buka halaman login WordPress di **http://localhost/profilsekolah/wp-admin/** (jika diinstal di folder lain, ganti `profilsekolah` sesuai nama folder Anda, mis. `http://localhost/websekolah/wp-admin/`), lalu masuk dengan:
+
 | Username | Password |
 |---|---|
 | `admin` | `Nusantara#2026` |
 
-> Segera ganti password melalui **Users → Profile**.
+> Segera ganti password melalui **Users → Profile**. Menu lain seperti Pages, Posts, Appearance juga bisa diakses dari dashboard admin ini.
 
 ## Jika folder atau domain berbeda
 
