@@ -1,0 +1,42 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"align":"full","className":"archive-hero","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-group alignfull archive-hero">
+<!-- wp:query-title {"type":"archive"} /-->
+<!-- wp:term-description {"className":"archive-description"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"main","className":"archive-main","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<main class="wp-block-group archive-main">
+<!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","search":"","exclude":[],"sticky":"","inherit":true} -->
+<!-- wp:post-template {"className":"archive-grid card-grid"} -->
+<!-- wp:group {"className":"card post-card","layout":{"type":"default"}} -->
+<div class="wp-block-group card post-card">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10","className":"card-media"} /-->
+<!-- wp:group {"className":"card-body","layout":{"type":"default"}} -->
+<div class="wp-block-group card-body">
+<!-- wp:post-terms {"term":"category","className":"card-kicker"} /-->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+<!-- wp:post-excerpt {"excerptLength":20,"className":"card-excerpt"} /-->
+<!-- wp:post-date {"format":"j F Y","className":"card-date"} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Belum ada konten pada kategori ini.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+<!-- wp:query-pagination {"className":"pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

@@ -1,0 +1,1556 @@
+/*
+Theme Name: SMK Nusantara
+Theme URI: https://smkn1nusantara.sch.id
+Author: SMK Negeri 1 Nusantara
+Description: Tema blok khusus profil sekolah kejuruan: beranda, profil, guru, jurusan, berita, artikel, PPDB, dan kontak.
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 6.9
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: smk-nusantara
+Tags: education, school, blog, one-column, full-site-editing, block-styles, wide-blocks
+*/
+
+/* ==========================================================================
+   1. Basis
+   ========================================================================== */
+:root {
+	--navy: #123c63;
+	--navy-dark: #0b2a46;
+	--navy-deep: #0b1f33;
+	--teal: #0e7490;
+	--teal-soft: #e7f3f6;
+	--amber: #f5a524;
+	--amber-bright: #fbbf24;
+	--amber-deep: #b45309;
+	--bg: #f4f6f9;
+	--surface: #ffffff;
+	--text: #22303f;
+	--muted: #5e6e80;
+	--line: #e4e9f0;
+	--radius: 18px;
+	--shadow: 0 18px 40px rgba(12, 34, 58, 0.08);
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	transition: color 0.15s ease;
+}
+
+/* ==========================================================================
+   2. Topbar & Header
+   ========================================================================== */
+.topbar {
+	background: var(--navy-deep);
+	padding: 7px 0;
+}
+
+.topbar .topbar-inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+
+.topbar p {
+	margin: 0;
+	color: #9fb3c8;
+	font-size: 0.78rem;
+	letter-spacing: 0.01em;
+}
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 60;
+	background: rgba(255, 255, 255, 0.93);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--line);
+}
+
+body.admin-bar .site-header {
+	top: 32px;
+}
+
+.site-header .header-inner {
+	padding: 12px 0;
+	gap: 28px;
+}
+
+.site-brand {
+	position: relative;
+	padding-left: 56px;
+	gap: 0 !important;
+}
+
+.site-brand::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 44px;
+	height: 44px;
+	border-radius: 13px;
+	background: linear-gradient(140deg, var(--navy), var(--teal));
+	box-shadow: 0 8px 18px rgba(18, 60, 99, 0.28);
+}
+
+.site-brand::after {
+	content: "SMK";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 44px;
+	text-align: center;
+	color: var(--amber-bright);
+	font-size: 0.62rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+
+.site-brand .wp-block-site-title {
+	font-size: 1.12rem;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+}
+
+.site-brand .wp-block-site-title a {
+	color: var(--navy-dark);
+	text-decoration: none;
+}
+
+.site-brand .wp-block-site-tagline {
+	font-size: 0.72rem;
+	color: var(--muted);
+	margin-top: 2px;
+}
+
+.site-nav {
+	align-items: center;
+}
+
+.site-nav .wp-block-navigation__container {
+	gap: 20px !important;
+}
+
+.site-nav .wp-block-navigation-item__content {
+	font-size: 0.92rem;
+	font-weight: 600;
+	color: #24384c;
+	padding: 6px 2px;
+	text-decoration: none;
+}
+
+.site-nav .wp-block-navigation-item__content:hover {
+	color: var(--teal);
+}
+
+.site-nav .current-menu-item > .wp-block-navigation-item__content,
+.site-nav .wp-block-navigation-item__content[aria-current="page"] {
+	color: var(--teal);
+	box-shadow: inset 0 -2px 0 var(--amber);
+}
+
+.site-nav .nav-ppdb > .wp-block-navigation-item__content {
+	background: var(--amber);
+	color: var(--navy-dark);
+	padding: 10px 20px;
+	border-radius: 999px;
+	font-weight: 800;
+	box-shadow: 0 10px 22px rgba(245, 165, 36, 0.32);
+}
+
+.site-nav .nav-ppdb > .wp-block-navigation-item__content:hover {
+	background: var(--amber-bright);
+	color: var(--navy-dark);
+}
+
+.site-nav .wp-block-navigation__responsive-container-open,
+.site-nav .wp-block-navigation__responsive-container-close {
+	color: var(--navy);
+}
+
+.site-nav .wp-block-navigation__responsive-container.is-menu-open {
+	background: #ffffff;
+	padding: 28px;
+}
+
+.site-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 14px !important;
+	align-items: flex-start;
+}
+
+.site-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   3. Bagian Hero Beranda
+   ========================================================================== */
+.hero {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(135deg, #0b2a46 0%, #123c63 52%, #0e7490 100%);
+	color: #ffffff;
+	padding: 64px 0 88px;
+}
+
+.hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.6px);
+	background-size: 22px 22px;
+	opacity: 0.5;
+	pointer-events: none;
+	-webkit-mask-image: linear-gradient(120deg, rgba(0, 0, 0, 0.9), transparent 62%);
+	mask-image: linear-gradient(120deg, rgba(0, 0, 0, 0.9), transparent 62%);
+}
+
+.hero > * {
+	position: relative;
+}
+
+.hero .hero-grid {
+	gap: 48px !important;
+	align-items: center;
+}
+
+.hero-eyebrow {
+	color: var(--amber-bright);
+	font-size: 0.73rem;
+	font-weight: 800;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	margin: 0 0 14px;
+}
+
+.hero-title {
+	color: #ffffff;
+	font-size: clamp(2.5rem, 5vw, 3.9rem);
+	line-height: 1.04;
+	letter-spacing: -0.025em;
+	font-weight: 800;
+	margin: 0 0 20px;
+}
+
+.hero-title .accent {
+	color: var(--amber-bright);
+}
+
+.hero-desc {
+	color: rgba(255, 255, 255, 0.84);
+	font-size: 1.08rem;
+	line-height: 1.7;
+	max-width: 48ch;
+	margin: 0;
+}
+
+.hero-actions {
+	margin: 30px 0 0;
+	gap: 12px !important;
+}
+
+.hero .wp-block-button__link {
+	font-size: 0.95rem;
+	font-weight: 800;
+	padding: 14px 26px;
+}
+
+.btn-accent .wp-block-button__link {
+	background: var(--amber);
+	color: var(--navy-dark);
+	border: 2px solid var(--amber);
+	box-shadow: 0 14px 28px rgba(245, 165, 36, 0.35);
+}
+
+.btn-accent .wp-block-button__link:hover {
+	background: var(--amber-bright);
+	border-color: var(--amber-bright);
+	transform: translateY(-2px);
+}
+
+.btn-ghost .wp-block-button__link {
+	background: rgba(255, 255, 255, 0.06);
+	border: 2px solid rgba(255, 255, 255, 0.42);
+	color: #ffffff;
+}
+
+.btn-ghost .wp-block-button__link:hover {
+	background: rgba(255, 255, 255, 0.14);
+	transform: translateY(-2px);
+}
+
+.hero-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 28px 0 0;
+	font-size: 0.82rem;
+}
+
+.hero-badges span {
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	padding: 6px 13px;
+	border-radius: 999px;
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-badges span::before {
+	content: "✓";
+	color: var(--amber-bright);
+	margin-right: 6px;
+	font-weight: 800;
+}
+
+.hero-art {
+	position: relative;
+	margin: 8px 14px 30px 8px;
+}
+
+.hero-art-frame {
+	aspect-ratio: 4 / 3.2;
+	min-height: 320px;
+	border-radius: 26px;
+	border: 6px solid rgba(255, 255, 255, 0.16);
+	background: url("assets/img/hero.jpg") center / cover no-repeat, linear-gradient(160deg, #1e4e7a, #0e7490);
+	box-shadow: 0 34px 70px rgba(3, 15, 30, 0.45);
+}
+
+.hero-chip {
+	position: absolute;
+	background: #ffffff;
+	border-radius: 14px;
+	padding: 12px 16px;
+	box-shadow: 0 16px 36px rgba(3, 15, 30, 0.28);
+}
+
+.hero-chip .chip-num {
+	margin: 0;
+	font-size: 1.3rem;
+	font-weight: 800;
+	color: var(--navy);
+	line-height: 1.1;
+}
+
+.hero-chip .chip-label {
+	margin: 2px 0 0;
+	font-size: 0.72rem;
+	color: var(--muted);
+}
+
+.hero-chip-1 {
+	left: -26px;
+	bottom: 22px;
+}
+
+.hero-chip-2 {
+	right: -16px;
+	top: 28px;
+}
+
+/* ==========================================================================
+   4. Pita Statistik
+   ========================================================================== */
+.stats-band {
+	background: #ffffff;
+	border-bottom: 1px solid var(--line);
+	padding: 26px 0;
+}
+
+.stats-band .stats {
+	gap: 0 !important;
+	margin: 0;
+}
+
+.stat {
+	text-align: center;
+	padding: 6px 16px;
+}
+
+.stats .wp-block-column + .wp-block-column {
+	border-left: 1px solid var(--line);
+}
+
+.stat-num {
+	margin: 0;
+	font-size: 2.2rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--navy);
+	line-height: 1.1;
+}
+
+.stat-label {
+	margin: 5px 0 0;
+	font-size: 0.85rem;
+	color: var(--muted);
+}
+
+/* ==========================================================================
+   5. Seksi & Judul Seksi
+   ========================================================================== */
+.section {
+	padding: 64px 0;
+}
+
+.section-tight {
+	padding: 54px 0;
+}
+
+.section-kicker {
+	margin: 0 0 8px;
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+	font-size: 0.74rem;
+	font-weight: 800;
+	color: var(--teal);
+}
+
+.section h2 {
+	margin: 0;
+	font-size: clamp(1.65rem, 3vw, 2.25rem);
+	letter-spacing: -0.015em;
+	color: var(--navy-dark);
+}
+
+.section-head {
+	margin-bottom: 36px;
+	gap: 16px;
+}
+
+.section-head h2 {
+	margin: 0;
+}
+
+.section-link {
+	margin: 0;
+	padding-bottom: 4px;
+}
+
+.section-link a {
+	font-weight: 800;
+	font-size: 0.93rem;
+	color: var(--navy);
+	text-decoration: none;
+	border-bottom: 2px solid var(--amber);
+	padding-bottom: 3px;
+}
+
+.section-link a:hover {
+	color: var(--teal);
+}
+
+/* ==========================================================================
+   6. Kartu & Grid Query
+   ========================================================================== */
+.wp-block-post-template.card-grid {
+	display: grid;
+	gap: 26px;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.wp-block-post-template.card-grid > li {
+	margin: 0;
+}
+
+.wp-block-post-template.jurusan-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wp-block-post-template.news-grid,
+.wp-block-post-template.archive-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wp-block-post-template.guru-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--shadow);
+}
+
+.card .wp-block-post-featured-image {
+	margin: 0;
+}
+
+.card .card-media img {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	display: block;
+}
+
+.card-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 22px 22px 24px;
+}
+
+.card-kicker {
+	margin: 0;
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--teal);
+}
+
+.card-kicker a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.card .wp-block-post-title {
+	margin: 0;
+	font-size: 1.1rem;
+	line-height: 1.4;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
+.card .wp-block-post-title a {
+	color: var(--navy-dark);
+	text-decoration: none;
+}
+
+.card .wp-block-post-title a:hover {
+	color: var(--teal);
+}
+
+.card-excerpt {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.92rem;
+	line-height: 1.65;
+}
+
+.card-date {
+	margin: 0;
+	margin-top: auto;
+	color: var(--muted);
+	font-size: 0.82rem;
+}
+
+.card-more {
+	margin: auto 0 0;
+	font-weight: 800;
+	font-size: 0.86rem;
+	color: var(--amber-deep);
+}
+
+/* Kartu jurusan */
+.jurusan-card {
+	position: relative;
+	background: linear-gradient(180deg, #edf6f8 0%, #ffffff 52%);
+	border-top: 4px solid var(--teal);
+}
+
+.jurusan-grid .wp-block-post:nth-child(2) .jurusan-card {
+	background: linear-gradient(180deg, #fdf3e3 0%, #ffffff 52%);
+	border-top-color: var(--amber);
+}
+
+.jurusan-grid .wp-block-post:nth-child(3) .jurusan-card {
+	background: linear-gradient(180deg, #edf1f8 0%, #ffffff 52%);
+	border-top-color: #4f6d9a;
+}
+
+.jurusan-grid .wp-block-post:nth-child(4) .jurusan-card {
+	background: linear-gradient(180deg, #f4eefa 0%, #ffffff 52%);
+	border-top-color: #7c5aa6;
+}
+
+.jurusan-card::after {
+	content: "01";
+	position: absolute;
+	top: 14px;
+	right: 20px;
+	font-size: 2.3rem;
+	font-weight: 800;
+	color: rgba(14, 116, 144, 0.13);
+	line-height: 1;
+}
+
+.jurusan-grid .wp-block-post:nth-child(2) .jurusan-card::after {
+	content: "02";
+}
+
+.jurusan-grid .wp-block-post:nth-child(3) .jurusan-card::after {
+	content: "03";
+}
+
+.jurusan-grid .wp-block-post:nth-child(4) .jurusan-card::after {
+	content: "04";
+}
+
+.jurusan-card .card-body {
+	padding-top: 30px;
+}
+
+.jurusan-card .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+/* Kartu guru */
+.guru-media {
+	position: relative;
+	aspect-ratio: 1 / 0.92;
+	background: linear-gradient(160deg, #123c63, #0e7490);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.guru-media::before {
+	content: "";
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.14);
+	box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.06);
+}
+
+.guru-media .wp-block-post-featured-image {
+	position: absolute;
+	inset: 0;
+}
+
+.guru-media .card-media img {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto;
+	object-fit: cover;
+}
+
+.guru-card .card-body {
+	text-align: center;
+	align-items: center;
+	padding: 18px 18px 22px;
+}
+
+.guru-card .wp-block-post-title {
+	font-size: 0.98rem;
+	line-height: 1.35;
+}
+
+.card-role {
+	margin: 0;
+	font-size: 0.83rem;
+	color: var(--teal);
+	font-weight: 700;
+}
+
+/* Fitur */
+.features-section {
+	counter-reset: feat;
+}
+
+.features {
+	gap: 24px !important;
+	margin-top: 30px;
+}
+
+.feature {
+	counter-increment: feat;
+	position: relative;
+	height: 100%;
+	background: linear-gradient(180deg, #f3f7fa, #ffffff);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 26px;
+}
+
+.feature::before {
+	content: "0" counter(feat);
+	position: absolute;
+	top: 18px;
+	right: 22px;
+	font-size: 2.4rem;
+	font-weight: 800;
+	color: #dce9f2;
+	line-height: 1;
+}
+
+.feature h3 {
+	margin: 0 0 10px;
+	font-size: 1.05rem;
+	color: var(--navy-dark);
+}
+
+.feature p {
+	margin: 0;
+	font-size: 0.94rem;
+	line-height: 1.65;
+	color: var(--muted);
+}
+
+/* ==========================================================================
+   7. CTA PPDB
+   ========================================================================== */
+.cta-section {
+	padding: 22px 0 84px;
+}
+
+.cta-box {
+	background: linear-gradient(120deg, #f5a524, #fbbf24 55%, #fcd34d);
+	border-radius: 26px;
+	padding: 44px 48px;
+	gap: 26px;
+	box-shadow: 0 26px 55px rgba(245, 165, 36, 0.28);
+}
+
+.cta-kicker {
+	margin: 0 0 8px;
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+	font-size: 0.72rem;
+	font-weight: 800;
+	color: #7c2d12;
+}
+
+.cta-box h2 {
+	margin: 0 0 10px;
+	color: #12233a;
+	font-size: clamp(1.5rem, 2.6vw, 2rem);
+	letter-spacing: -0.015em;
+}
+
+.cta-note {
+	margin: 0;
+	color: #5b3a0e;
+	font-size: 0.95rem;
+	max-width: 58ch;
+}
+
+.btn-dark .wp-block-button__link {
+	background: var(--navy-dark);
+	color: #ffffff;
+	padding: 15px 30px;
+	font-weight: 800;
+}
+
+.btn-dark .wp-block-button__link:hover {
+	background: var(--navy);
+	transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   8. Header Halaman Dalam & Konten
+   ========================================================================== */
+.page-hero {
+	background: linear-gradient(135deg, #0b2a46, #123c63 60%, #0e7490);
+	color: #ffffff;
+	padding: 52px 0 56px;
+}
+
+.page-hero .kicker {
+	margin: 0;
+	color: var(--amber-bright);
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+	font-size: 0.74rem;
+	font-weight: 800;
+}
+
+.page-hero .wp-block-post-title {
+	margin: 8px 0 0;
+	color: #ffffff;
+	font-size: clamp(2rem, 4vw, 2.8rem);
+	letter-spacing: -0.02em;
+}
+
+.page-main {
+	padding: 60px 0 88px;
+}
+
+.prose {
+	margin-bottom: 48px;
+}
+
+.prose p {
+	font-size: 1.06rem;
+	line-height: 1.75;
+}
+
+.prose .lead,
+.lead {
+	font-size: 1.16rem;
+	line-height: 1.7;
+	color: #3b4c5e;
+}
+
+/* Visi misi */
+.vision-cols {
+	gap: 26px !important;
+	margin-top: 28px;
+}
+
+.vision-card {
+	height: 100%;
+	background: linear-gradient(140deg, #eaf4f7, #f8fbfd);
+	border: 1px solid #d5e7ed;
+	border-radius: 20px;
+	padding: 28px;
+}
+
+.misi-card {
+	height: 100%;
+	background: #ffffff;
+	border: 1px solid var(--line);
+	border-radius: 20px;
+	padding: 28px;
+}
+
+.vision-card h3,
+.misi-card h3 {
+	margin: 0 0 12px;
+	font-size: 1.06rem;
+	color: var(--navy-dark);
+}
+
+.vision-card p,
+.misi-card li {
+	font-size: 0.96rem;
+	line-height: 1.7;
+}
+
+/* Sambutan */
+.welcome {
+	gap: 40px !important;
+	align-items: center;
+	margin-top: 28px;
+}
+
+.avatar-card {
+	height: 100%;
+	background: linear-gradient(160deg, #123c63, #0e7490);
+	border-radius: 20px;
+	padding: 30px 22px;
+	color: #ffffff;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+}
+
+.avatar-initials {
+	margin: 0 0 12px;
+	width: 84px;
+	height: 84px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.14);
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.55rem;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+}
+
+.avatar-name {
+	margin: 0;
+	font-size: 0.96rem;
+	font-weight: 800;
+	line-height: 1.35;
+	color: #ffffff;
+}
+
+.avatar-role {
+	margin: 0;
+	font-size: 0.8rem;
+	color: #cfe3ec;
+}
+
+.quote {
+	font-size: 1.14rem;
+	line-height: 1.65;
+	font-style: italic;
+	color: #31465b;
+	border-left: 4px solid var(--amber);
+	padding-left: 18px;
+}
+
+/* Fasilitas */
+.facilities {
+	gap: 24px !important;
+	margin-top: 24px;
+}
+
+.facility {
+	height: 100%;
+	background: #ffffff;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 22px;
+}
+
+.facility h3 {
+	margin: 0 0 8px;
+	font-size: 1rem;
+	color: var(--navy-dark);
+}
+
+.facility p {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.6;
+	color: var(--muted);
+}
+
+/* Legalitas */
+.legal {
+	gap: 24px !important;
+	margin-top: 26px;
+}
+
+.legal-card {
+	height: 100%;
+	background: #ffffff;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	padding: 26px;
+	text-align: center;
+}
+
+.legal-num {
+	margin: 0;
+	font-size: 2rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--navy);
+	line-height: 1.1;
+}
+
+.legal-label {
+	margin: 6px 0 0;
+	font-size: 0.85rem;
+	color: var(--muted);
+}
+
+/* PPDB */
+.info-cards {
+	gap: 24px !important;
+}
+
+.info-card {
+	height: 100%;
+	background: #ffffff;
+	border: 1px solid var(--line);
+	border-top: 4px solid var(--teal);
+	border-radius: 18px;
+	padding: 26px;
+}
+
+.info-cards .wp-block-column:nth-child(2) .info-card {
+	border-top-color: var(--amber);
+}
+
+.info-cards .wp-block-column:nth-child(3) .info-card {
+	border-top-color: var(--navy);
+}
+
+.info-card h3 {
+	margin: 0 0 12px;
+	font-size: 1.05rem;
+	color: var(--navy-dark);
+}
+
+.info-card li {
+	font-size: 0.92rem;
+	line-height: 1.6;
+	margin: 0.4em 0;
+}
+
+.ppdb-flow {
+	gap: 48px !important;
+	align-items: flex-start;
+}
+
+/* Kontak */
+.contact-cols {
+	gap: 48px !important;
+	align-items: flex-start;
+}
+
+.contact-item {
+	margin: 0 0 18px;
+}
+
+.contact-item strong {
+	display: block;
+	margin-bottom: 4px;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.72rem;
+	color: var(--teal);
+}
+
+.map-card iframe {
+	box-shadow: var(--shadow);
+}
+
+/* ==========================================================================
+   9. Formulir
+   ========================================================================== */
+.form-card {
+	background: #ffffff;
+	border: 1px solid var(--line);
+	border-radius: 22px;
+	padding: 32px;
+	box-shadow: 0 20px 45px rgba(12, 34, 58, 0.06);
+}
+
+.form-card h2,
+.form-card h3 {
+	margin-top: 0;
+}
+
+.form-note {
+	margin: -4px 0 18px;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.wpcf7-form p {
+	margin: 0 0 18px;
+}
+
+.wpcf7-form label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 700;
+	font-size: 0.88rem;
+	color: #26384b;
+}
+
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="email"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form select,
+.wpcf7-form textarea {
+	width: 100%;
+	border: 1.5px solid #d8e0e9;
+	border-radius: 12px;
+	padding: 11px 14px;
+	background: #fbfcfe;
+	color: var(--text);
+	font: inherit;
+	font-size: 0.95rem;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wpcf7-form input:focus,
+.wpcf7-form select:focus,
+.wpcf7-form textarea:focus {
+	outline: none;
+	border-color: var(--teal);
+	box-shadow: 0 0 0 4px rgba(14, 116, 144, 0.12);
+	background: #ffffff;
+}
+
+.wpcf7-form textarea {
+	min-height: 110px;
+	resize: vertical;
+}
+
+.wpcf7-form .wpcf7-list-item {
+	margin: 0;
+}
+
+.wpcf7-form .wpcf7-acceptance label {
+	font-weight: 500;
+	color: #3b4c5e;
+	display: flex;
+	gap: 9px;
+	align-items: flex-start;
+	line-height: 1.55;
+}
+
+.wpcf7-form input[type="checkbox"] {
+	margin-top: 4px;
+	width: 16px;
+	height: 16px;
+	accent-color: var(--teal);
+}
+
+.wpcf7-submit {
+	background: var(--navy);
+	color: #ffffff;
+	border: none;
+	border-radius: 999px;
+	padding: 13px 30px;
+	font-weight: 800;
+	font-size: 0.95rem;
+	cursor: pointer;
+	transition: background 0.2s ease, transform 0.2s ease;
+	box-shadow: 0 12px 24px rgba(18, 60, 99, 0.25);
+}
+
+.wpcf7-submit:hover {
+	background: var(--teal);
+	transform: translateY(-1px);
+}
+
+.wpcf7-response-output {
+	margin: 18px 0 0 !important;
+	padding: 12px 16px;
+	border-radius: 10px;
+	border: 1px solid var(--line);
+	background: #f4f8fb;
+	font-size: 0.9rem;
+}
+
+.wpcf7 form.invalid .wpcf7-response-output {
+	background: #fef2f2;
+	border-color: #fecaca;
+	color: #991b1b;
+}
+
+.wpcf7 form.sent .wpcf7-response-output {
+	background: #f0fdf4;
+	border-color: #bbf7d0;
+	color: #166534;
+}
+
+.wpcf7-not-valid-tip {
+	margin-top: 5px;
+	font-size: 0.8rem;
+	color: #b91c1c;
+}
+
+/* ==========================================================================
+   10. Arsip, Pencarian, Single
+   ========================================================================== */
+.archive-hero,
+.search-hero {
+	background: linear-gradient(135deg, #0b2a46, #123c63 60%, #0e7490);
+	color: #ffffff;
+	padding: 48px 0 52px;
+}
+
+.archive-hero .wp-block-query-title,
+.search-hero .wp-block-query-title {
+	margin: 0;
+	color: #ffffff;
+	font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+	letter-spacing: -0.02em;
+}
+
+.archive-hero .taxonomy-description,
+.archive-hero .archive-description {
+	margin: 10px 0 0;
+	color: rgba(255, 255, 255, 0.8);
+	max-width: 70ch;
+}
+
+.archive-main {
+	padding: 54px 0 90px;
+}
+
+.wp-block-post-template.archive-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pagination {
+	margin-top: 44px;
+	justify-content: center;
+	display: flex;
+	gap: 8px;
+}
+
+.pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	height: 40px;
+	padding: 0 12px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: #ffffff;
+	color: var(--navy);
+	text-decoration: none;
+	font-weight: 700;
+	font-size: 0.9rem;
+}
+
+.pagination .page-numbers.current {
+	background: var(--navy);
+	border-color: var(--navy);
+	color: #ffffff;
+}
+
+.single-main {
+	padding: 52px 0 90px;
+}
+
+.single-article {
+	max-width: 780px;
+	margin: 0 auto;
+}
+
+.post-kicker {
+	display: inline-block;
+	margin: 0 0 14px;
+	background: var(--teal-soft);
+	color: var(--teal);
+	font-size: 0.74rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	padding: 6px 12px;
+	border-radius: 999px;
+}
+
+.post-kicker a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.single-article h1 {
+	margin: 0 0 14px;
+	color: var(--navy-dark);
+	font-size: clamp(2rem, 4.2vw, 2.85rem);
+	letter-spacing: -0.02em;
+	line-height: 1.16;
+}
+
+.single-role {
+	margin: -2px 0 16px;
+	font-size: 1.02rem;
+	font-weight: 700;
+	color: var(--teal);
+}
+
+body.single-post .single-role {
+	display: none;
+}
+
+.post-meta {
+	margin: 0 0 6px;
+	color: var(--muted);
+	font-size: 0.88rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.single-featured {
+	margin: 28px 0 4px;
+	border-radius: 18px;
+	overflow: hidden;
+}
+
+.single-featured img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.post-content {
+	margin-top: 28px;
+}
+
+.post-content p {
+	font-size: 1.06rem;
+	line-height: 1.8;
+}
+
+.post-content h2 {
+	margin: 2.1em 0 0.6em;
+	padding-left: 14px;
+	border-left: 4px solid var(--amber);
+	font-size: 1.5rem;
+	color: var(--navy);
+}
+
+.post-content h3 {
+	margin: 1.8em 0 0.5em;
+	font-size: 1.2rem;
+	color: var(--navy);
+}
+
+.post-content ul,
+.post-content ol {
+	padding-left: 1.2em;
+}
+
+.post-content li {
+	margin: 0.42em 0;
+	font-size: 1.02rem;
+	line-height: 1.7;
+}
+
+.post-content blockquote {
+	margin: 30px 0;
+	padding: 18px 22px;
+	background: #f2f8fa;
+	border-left: 4px solid var(--teal);
+	border-radius: 0 12px 12px 0;
+	font-style: italic;
+	color: #31465b;
+}
+
+.post-content blockquote cite {
+	display: block;
+	margin-top: 8px;
+	font-size: 0.85rem;
+	font-style: normal;
+	color: var(--muted);
+}
+
+.post-content a {
+	color: var(--teal);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   11. Footer
+   ========================================================================== */
+.site-footer {
+	background: var(--navy-deep);
+	color: #b9c7d6;
+}
+
+.site-footer .footer-inner {
+	padding: 56px 0 38px;
+}
+
+.footer-grid {
+	gap: 42px !important;
+	align-items: flex-start;
+}
+
+.site-footer h2,
+.site-footer h3 {
+	margin: 0 0 14px;
+	color: #ffffff;
+	font-size: 1rem;
+	letter-spacing: 0.02em;
+}
+
+.site-footer p {
+	margin: 0 0 8px;
+	color: #a9bacb;
+	font-size: 0.9rem;
+	line-height: 1.7;
+}
+
+.site-footer .wp-block-site-title {
+	margin: 0 0 6px;
+	font-size: 1.15rem;
+	font-weight: 800;
+}
+
+.site-footer .wp-block-site-title a {
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.site-footer .wp-block-site-tagline {
+	color: #8ca0b5;
+	font-size: 0.86rem;
+	margin: 0 0 18px;
+}
+
+.site-footer .wp-block-navigation ul {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.site-footer .wp-block-navigation a {
+	color: #b9c7d6;
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+
+.site-footer .wp-block-navigation a:hover {
+	color: #ffffff;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.footer-bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 16px 0;
+}
+
+.footer-bottom p {
+	margin: 0;
+	text-align: center;
+	font-size: 0.82rem;
+	color: #7e93a8;
+}
+
+/* ==========================================================================
+   12. Responsif
+   ========================================================================== */
+@media (max-width: 1100px) {
+	.wp-block-post-template.jurusan-grid,
+	.wp-block-post-template.guru-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.hero-chip-1 {
+		left: -10px;
+	}
+
+	.hero-chip-2 {
+		right: -6px;
+	}
+}
+
+@media (max-width: 900px) {
+	.wp-block-post-template.news-grid,
+	.wp-block-post-template.archive-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.topbar {
+		display: none;
+	}
+
+	body.admin-bar .site-header {
+		top: 46px;
+	}
+
+	.hero {
+		padding: 48px 0 64px;
+	}
+
+	.hero .hero-grid {
+		gap: 32px !important;
+	}
+
+	.hero-art {
+		margin: 6px 10px 24px;
+	}
+
+	.cta-box {
+		padding: 34px;
+	}
+
+	.section {
+		padding: 60px 0;
+	}
+
+	.site-brand .wp-block-site-tagline {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.wp-block-post-template.jurusan-grid,
+	.wp-block-post-template.guru-grid,
+	.wp-block-post-template.news-grid,
+	.wp-block-post-template.archive-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.stats-band .stats {
+		flex-direction: column;
+		gap: 18px !important;
+	}
+
+	.stats .wp-block-column + .wp-block-column {
+		border-left: none;
+		border-top: 1px solid var(--line);
+		padding-top: 18px;
+	}
+
+	.hero-chip-2 {
+		top: 12px;
+	}
+
+	.hero-chip-1 {
+		bottom: 12px;
+	}
+
+	.hero-title {
+		font-size: 2.3rem;
+	}
+
+	.hero-art-frame {
+		min-height: 0;
+		aspect-ratio: 4 / 3;
+	}
+
+	.page-main {
+		padding: 44px 0 64px;
+	}
+
+	.form-card {
+		padding: 24px;
+	}
+
+	.cta-box {
+		padding: 26px;
+	}
+
+	.section-head {
+		margin-bottom: 26px;
+	}
+}
+
+.single-cta {
+	margin-top: 40px;
+	padding: 26px 28px;
+	background: #ffffff;
+	border: 1px solid var(--line);
+	border-left: 4px solid var(--amber);
+	border-radius: var(--radius);
+}
+
+.single-cta p {
+	margin: 0 0 14px;
+	color: var(--muted);
+}
+
+.single-cta .wp-block-buttons {
+	margin: 0;
+}

@@ -1,0 +1,80 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "primary", "color": "#123C63", "name": "Navy" },
+				{ "slug": "primary-dark", "color": "#0B2A46", "name": "Navy Tua" },
+				{ "slug": "accent", "color": "#F5A524", "name": "Amber" },
+				{ "slug": "teal", "color": "#0E7490", "name": "Teal" },
+				{ "slug": "bg", "color": "#F4F6F9", "name": "Latar" },
+				{ "slug": "surface", "color": "#FFFFFF", "name": "Kartu" },
+				{ "slug": "text", "color": "#22303F", "name": "Teks" },
+				{ "slug": "muted", "color": "#5E6E80", "name": "Teks Lembut" },
+				{ "slug": "line", "color": "#E4E9F0", "name": "Garis" }
+			],
+			"gradients": [
+				{ "slug": "hero", "gradient": "linear-gradient(135deg,#0B2A46 0%,#123C63 52%,#0E7490 100%)", "name": "Hero" },
+				{ "slug": "cta", "gradient": "linear-gradient(120deg,#F5A524 0%,#FBBF24 55%,#FCD34D 100%)", "name": "CTA" }
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Plus Jakarta Sans",
+					"fontFamily": "\"Plus Jakarta Sans\", system-ui, -apple-system, 'Segoe UI', sans-serif"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "0.875rem", "name": "Kecil" },
+				{ "slug": "medium", "size": "1.0625rem", "name": "Normal" },
+				{ "slug": "large", "size": "1.375rem", "name": "Besar" },
+				{ "slug": "x-large", "size": "2rem", "name": "Sangat Besar" },
+				{ "slug": "xx-large", "size": "clamp(2.4rem, 5vw, 3.6rem)", "name": "Judul Hero" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "em", "%", "vw" ]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var:preset|font-family|body",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.65"
+		},
+		"color": {
+			"background": "var:preset|color|bg",
+			"text": "var:preset|color|text"
+		},
+		"elements": {
+			"heading": {
+				"typography": { "fontWeight": "800", "lineHeight": "1.2" },
+				"color": { "text": "var:preset|color|primary-dark" }
+			},
+			"link": {
+				"color": { "text": "var:preset|color|teal" }
+			},
+			"button": {
+				"color": { "text": "#ffffff", "background": "var:preset|color|primary" },
+				"typography": { "fontWeight": "700", "fontSize": "0.95rem" },
+				"border": { "radius": "999px", "width": "0px" },
+				"spacing": { "padding": { "top": "0.9rem", "right": "1.7rem", "bottom": "0.9rem", "left": "1.7rem" } }
+			}
+		},
+		"spacing": {
+			"padding": { "left": "0px", "right": "0px" }
+		}
+	}
+}

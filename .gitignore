@@ -1,0 +1,11 @@
+# WordPress local config (berisi kunci keamanan - jangan di-push)
+wp-config.php
+
+# Log dan file sementara
+*.log
+wp-content/debug.log
+wp-content/upgrade/
+wp-content/cache/
+wp-content/backup*/
+.DS_Store
+Thumbs.db
