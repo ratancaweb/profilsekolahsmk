@@ -1575,4 +1575,11 @@ body.single-post .single-role {
 		padding-left: 20px;
 		padding-right: 20px;
 	}
+
+	.site-header {
+		/* backdrop-filter membuat overlay menu fixed terkurung di dalam header */
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		background: #ffffff;
+	}
 }
