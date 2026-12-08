@@ -1396,6 +1396,7 @@ body.single-post .single-role {
 .site-footer .wp-block-navigation ul {
 	display: flex;
 	flex-direction: column;
+	align-items: flex-start;
 	gap: 9px;
 	list-style: none;
 	margin: 0;
