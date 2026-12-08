@@ -1554,3 +1554,25 @@ body.single-post .single-role {
 .single-cta .wp-block-buttons {
 	margin: 0;
 }
+
+@media (max-width: 900px) {
+	body {
+		--wp--style--root--padding-left: 20px;
+		--wp--style--root--padding-right: 20px;
+	}
+
+	.section,
+	.hero,
+	.page-hero,
+	.archive-hero,
+	.stats-band,
+	.site-header,
+	.topbar,
+	.site-footer,
+	.page-main,
+	.single-main,
+	.archive-main {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+}
