@@ -173,7 +173,9 @@ body.admin-bar .site-header {
 }
 
 .site-nav .wp-block-navigation__responsive-container.is-menu-open {
-	background: #ffffff;
+	background: rgba(255, 255, 255, 0.75) !important;
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
 	padding: 28px;
 }
 
