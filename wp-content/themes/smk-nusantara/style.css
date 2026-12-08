@@ -101,25 +101,12 @@ body.admin-bar .site-header {
 	left: 0;
 	top: 50%;
 	transform: translateY(-50%);
-	width: 44px;
-	height: 44px;
-	border-radius: 13px;
-	background: linear-gradient(140deg, var(--navy), var(--teal));
-	box-shadow: 0 8px 18px rgba(18, 60, 99, 0.28);
-}
-
-.site-brand::after {
-	content: "SMK";
-	position: absolute;
-	left: 0;
-	top: 50%;
-	transform: translateY(-50%);
-	width: 44px;
-	text-align: center;
-	color: var(--amber-bright);
-	font-size: 0.62rem;
-	font-weight: 800;
-	letter-spacing: 0.04em;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	background: #ffffff url("assets/img/tutwuri.png") center / 40px 40px no-repeat;
+	border: 1px solid var(--line);
+	box-shadow: 0 6px 16px rgba(18, 60, 99, 0.16);
 }
 
 .site-brand .wp-block-site-title {
@@ -1381,6 +1368,18 @@ body.single-post .single-role {
 	margin: 0 0 6px;
 	font-size: 1.15rem;
 	font-weight: 800;
+}
+
+.site-footer .wp-block-site-title::before {
+	content: "";
+	display: inline-block;
+	width: 40px;
+	height: 40px;
+	margin-right: 10px;
+	vertical-align: middle;
+	border-radius: 50%;
+	background: #ffffff url("assets/img/tutwuri.png") center / 34px 34px no-repeat;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .site-footer .wp-block-site-title a {
